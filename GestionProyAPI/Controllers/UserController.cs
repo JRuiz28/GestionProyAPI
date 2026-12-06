@@ -14,7 +14,8 @@ namespace GestionProyAPI.Controllers
     public class UserController : ApiController
     {
         private UserServices userService = new UserServices();
-        
+
+        [Authorize(Roles = "1")]
         [HttpGet]
         [Route("all")]
         public IHttpActionResult getUsers()
@@ -31,7 +32,7 @@ namespace GestionProyAPI.Controllers
             }
         }
 
-        [Authorize(Roles = "1,2")]
+        [Authorize(Roles = "1")]
         [HttpGet]
         [Route("{id:int}")]
         public IHttpActionResult getUser(int id)
@@ -53,6 +54,7 @@ namespace GestionProyAPI.Controllers
             }
         }
 
+        [Authorize(Roles = "1")]
         [HttpPost]
         [Route("")]
         public IHttpActionResult addUser(UserModel user)
@@ -78,6 +80,7 @@ namespace GestionProyAPI.Controllers
             }
         }
 
+        [Authorize(Roles = "1")]
         [HttpPut]
         [Route("{id:int}")]
         public IHttpActionResult updateUser(int id, UserModel user)
@@ -104,6 +107,7 @@ namespace GestionProyAPI.Controllers
             }
         }
 
+        [Authorize(Roles = "1")]
         [HttpDelete]
         [Route("{id:int}")]
         public IHttpActionResult deleteUser(int id)

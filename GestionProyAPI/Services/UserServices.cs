@@ -38,7 +38,8 @@ namespace GestionProyAPI.Services
                     Email = user.email,
                     PassHash = user.passHash,
                     ID_Role = user.Isfk_id_roleNull() ? (int?)null : user.fk_id_role,
-                    State = user.state
+                    CreatedIn = user.createdIn,
+                    State = user.state,
                 });
             }
 
