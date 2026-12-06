@@ -95,6 +95,7 @@ namespace GestionProyAPI.Services
                 ID_Priority = task.fk_id_priority,
                 ID_State = task.fk_id_state,
                 ID_Assigned = task.Isfk_id_assignedNull() ? (int?)null : task.fk_id_assigned,
+                CreatedIn = task.createdIn,
                 ExpiredIn = task.IsexpiredInNull() ? (DateTime?)null : task.expiredIn
             };
         }
@@ -108,7 +109,6 @@ namespace GestionProyAPI.Services
 
             task.ID_State = 1;
             task.CreatedIn = DateTime.Now;
-            task.ExpiredIn = null;
 
             taskTableAdapter.InsertTask(
                 task.ID_Project,
@@ -123,7 +123,7 @@ namespace GestionProyAPI.Services
 
             return true;
         }
-
+        
         public bool UpdateTask(TaskModel task)
         {
             if (task.Title == null)
@@ -145,6 +145,17 @@ namespace GestionProyAPI.Services
             return true;
         }
 
+
+        public bool UpdateStateTask(int ID, int ID_State)
+        {
+            taskTableAdapter.UpdateStateTask(
+                ID_State,
+                ID
+            );
+
+            return true;
+        }
+
         public bool DeleteTask(int id)
         {
             TaskModel taskConsult = GetTaskByID(id);
@@ -157,6 +168,35 @@ namespace GestionProyAPI.Services
             taskTableAdapter.DeleteTask(id);
 
             return true;
+        }
+
+        public List<TaskModel> getTasksByProjectID(int projectID)
+        {
+            var list = taskTableAdapter.GetDataByProjectID(projectID);
+
+            if (list.Count == 0)
+            {
+                return null;
+            }
+
+            List<TaskModel> tasks = new List<TaskModel>();
+
+            foreach (var task in list)
+            {
+                tasks.Add(new TaskModel
+                {
+                    ID = task.pk_id,
+                    Title = task.title,
+                    Description = task.description,
+                    ID_Project = task.fk_id_project,
+                    ID_Priority = task.fk_id_priority,
+                    ID_State = task.fk_id_state,
+                    ID_Assigned = task.Isfk_id_assignedNull() ? (int?)null : task.fk_id_assigned,
+                    ExpiredIn = task.IsexpiredInNull() ? (DateTime?)null : task.expiredIn
+                });
+            }
+
+            return tasks;
         }
     }
 }

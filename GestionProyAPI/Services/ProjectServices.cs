@@ -94,7 +94,8 @@ namespace GestionProyAPI.Services
                 DateStart = project.dateStart,
                 DateEnd = project.dateEnd,
                 ID_State = project.Isfk_id_stateNull() ? (int?)null : project.fk_id_state,
-                ID_Assigned = project.Isfk_id_assignedNull() ? (int?)null : project.fk_id_assigned
+                ID_Assigned = project.Isfk_id_assignedNull() ? (int?)null : project.fk_id_assigned,
+                CreatedIn = project.createdIn
             };
         }
 

@@ -36,7 +36,7 @@ namespace GestionProyAPI.Services
             return States;
         }
 
-        public int? GetIdByNameAndEntity (string name, string entity)
+        public int? GetIdByNameAndEntity(string name, string entity)
         {
             var states = stateAdapter.GetIDbyNameAndEntity("Cerrado", "Proyecto");
 
@@ -48,6 +48,44 @@ namespace GestionProyAPI.Services
             var state = states[0];
 
             return state.pk_id;
+        }
+
+        public List<StateModel> GetByEntity(string entity)
+        {
+            var states = stateAdapter.GetDataByEntity(entity);
+
+            if (states.Count == 0)
+            {
+                return null;
+            }
+
+            List<StateModel> States = new List<StateModel>();
+
+            foreach (var state in states)
+            {
+                States.Add(new StateModel
+                {
+                    ID = state.pk_id,
+                    Name = state.name,
+                    Entity = state.entity,
+                });
+            }
+
+            return States;
+        }
+
+        public string GetStateID(int ID)
+        {
+            var states = stateAdapter.GetDataByID(ID);
+
+            if (states.Count == 0)
+            {
+                return null;
+            }
+
+            var state = states[0];
+
+            return state.name;
         }
     }
 }

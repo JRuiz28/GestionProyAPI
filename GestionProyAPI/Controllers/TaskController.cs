@@ -75,6 +75,28 @@ namespace GestionProyAPI.Controllers
             }
         }
 
+        [Authorize(Roles = "1,2")]
+        [HttpGet]
+        [Route("pro/{id:int}")]
+        public IHttpActionResult getTaskByProjectID(int id)
+        {
+            try
+            {
+                List<TaskModel> tasks = taskServices.getTasksByProjectID(id);
+
+                if (tasks == null)
+                {
+                    return NotFound();
+                }
+
+                return Ok(tasks);
+            }
+            catch
+            {
+                return InternalServerError();
+            }
+        }
+
         [Authorize(Roles = "1")]
         [HttpPost]
         [Route("")]
@@ -101,7 +123,7 @@ namespace GestionProyAPI.Controllers
             }
         }
 
-        [Authorize(Roles = "1")]
+        [Authorize(Roles = "1,2")]
         [HttpPut]
         [Route("{id:int}")]
         public IHttpActionResult updateTask(int id, TaskModel task)
@@ -115,6 +137,27 @@ namespace GestionProyAPI.Controllers
 
                 task.ID = id;
                 bool result = taskServices.UpdateTask(task);
+                if (!result)
+                {
+                    return BadRequest("No se pudo actualizar la tarea");
+                }
+
+                return Ok(200);
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [Authorize(Roles = "1,2")]
+        [HttpPut]
+        [Route("editState")]
+        public IHttpActionResult updateStateTask(int id, int id_state)
+        {
+            try
+            {
+                bool result = taskServices.UpdateStateTask(id, id_state);
                 if (!result)
                 {
                     return BadRequest("No se pudo actualizar la tarea");
@@ -148,7 +191,6 @@ namespace GestionProyAPI.Controllers
                 return InternalServerError(ex);
             }
         }
-
 
         private int GetUserID()
         {

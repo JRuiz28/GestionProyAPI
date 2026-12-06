@@ -14,7 +14,7 @@ namespace GestionProyAPI.Controllers
     public class UserController : ApiController
     {
         private UserServices userService = new UserServices();
-
+        
         [HttpGet]
         [Route("all")]
         public IHttpActionResult getUsers()
@@ -31,6 +31,7 @@ namespace GestionProyAPI.Controllers
             }
         }
 
+        [Authorize(Roles = "1,2")]
         [HttpGet]
         [Route("{id:int}")]
         public IHttpActionResult getUser(int id)
