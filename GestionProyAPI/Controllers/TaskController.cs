@@ -149,7 +149,7 @@ namespace GestionProyAPI.Controllers
                 return InternalServerError(ex);
             }
         }
-
+        
         [Authorize(Roles = "1,2")]
         [HttpPut]
         [Route("editState")]
@@ -164,6 +164,60 @@ namespace GestionProyAPI.Controllers
                 }
 
                 return Ok(200);
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [Authorize(Roles = "1,2")]
+        [HttpGet]
+        [Route("total")]
+        public IHttpActionResult total()
+        {
+            try
+            {
+                int total = 0;
+
+                if (User.IsInRole("1"))
+                {
+                    total = taskServices.getTotal();
+                }
+                else
+                {
+                    int userID = GetUserID();
+                    total = taskServices.getTotalByUser(userID);
+                }
+
+                return Ok(total);
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [Authorize(Roles = "1,2")]
+        [HttpGet]
+        [Route("totalSuccess")]
+        public IHttpActionResult totalSuccess()
+        {
+            try
+            {
+                int total = 0;
+
+                if (User.IsInRole("1"))
+                {
+                    total = taskServices.getTotalSuccess();
+                }
+                else
+                {
+                    int userID = GetUserID();
+                    total = taskServices.getTotalSuccessByUser(userID);
+                }
+
+                return Ok(total);
             }
             catch (Exception ex)
             {

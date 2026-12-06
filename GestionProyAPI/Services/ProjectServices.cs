@@ -171,5 +171,20 @@ namespace GestionProyAPI.Services
 
             return true;
         }
+
+
+        public int getTotal()
+        {
+            var list = projectAdapter.GetTotal();
+
+            return (int)list;
+        }
+
+        public int getTotalByUser(int userID)
+        {
+            var list = projectAdapter.GetTotalByUser(userID);
+
+            return (int)list;
+        }
     }
 }

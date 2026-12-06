@@ -198,5 +198,34 @@ namespace GestionProyAPI.Services
 
             return tasks;
         }
+
+        public int getTotal()
+        {
+            var list = taskTableAdapter.GetTotal();
+
+            return (int)list;
+        }
+
+        public int getTotalByUser(int userID)
+        {
+            var list = taskTableAdapter.GetTotalByUser(userID);
+
+            return (int)list;
+        }
+
+
+        public int getTotalSuccess()
+        {
+            var list = taskTableAdapter.GetTotalSuccess();
+
+            return (int)list;
+        }
+
+        public int getTotalSuccessByUser(int userID)
+        {
+            var list = taskTableAdapter.GetTotalSucessByUser(userID);
+
+            return (int)list;
+        }
     }
 }

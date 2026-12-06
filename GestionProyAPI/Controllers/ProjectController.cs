@@ -176,6 +176,32 @@ namespace GestionProyAPI.Controllers
             }
         }
 
+        [Authorize(Roles = "1,2")]
+        [HttpGet]
+        [Route("total")]
+        public IHttpActionResult total()
+        {
+            try
+            {
+                int total = 0;
+
+                if (User.IsInRole("1"))
+                {
+                    total = projectServices.getTotal();
+                }
+                else
+                {
+                    int userID = GetUserID();
+                    total = projectServices.getTotalByUser(userID);
+                }
+
+                return Ok(total);
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
 
         private int GetUserID()
         {
